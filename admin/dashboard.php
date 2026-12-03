@@ -5,10 +5,10 @@ require_role('admin');
 $keyword = trim($_GET['q'] ?? '');
 $status_filter = trim($_GET['status'] ?? '');
 
-$sql = 'SELECT p.*, u.nama_lengkap, u.email
+$sql = 'SELECT p.*, u.nama_lengkap, u.email, j.nama_jurusan
         FROM pendaftaran p
         INNER JOIN users u ON p.user_id = u.id
-        WHERE 1=1';
+        INNER JOIN jurusan j ON p.jurusan_id = j.id';
 $params = [];
 
 if ($keyword !== '') {

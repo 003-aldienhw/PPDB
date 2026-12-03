@@ -5,10 +5,11 @@ require_role('siswa');
 $user_id = $_SESSION['user_id'];
 
 $stmt = $pdo->prepare(
-    'SELECT u.nama_lengkap, u.email, p.*
-     FROM users u
-     LEFT JOIN pendaftaran p ON p.user_id = u.id
-     WHERE u.id = ? LIMIT 1'
+    'SELECT u.nama_lengkap, u.email, p.*, j.nama_jurusan, j.kode_jurusan
+    FROM pendaftaran p
+    INNER JOIN users u ON p.user_id = u.id
+    INNER JOIN jurusan j ON p.jurusan_id = j.id
+    WHERE ...'
 );
 $stmt->execute([$user_id]);
 $data = $stmt->fetch();

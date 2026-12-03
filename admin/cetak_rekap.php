@@ -3,11 +3,10 @@ require_once __DIR__ . '/../config/auth_guard.php';
 require_role('admin');
 
 $stmt = $pdo->query(
-    'SELECT p.no_pendaftaran, p.nisn, u.nama_lengkap, p.jenis_kelamin,
-            p.asal_sekolah, p.jurusan_pilihan, p.no_hp, p.status_pendaftaran
-     FROM pendaftaran p
-     INNER JOIN users u ON p.user_id = u.id
-     ORDER BY p.no_pendaftaran ASC'
+    'SELECT p.*, u.nama_lengkap, u.email, j.nama_jurusan
+    FROM pendaftaran p
+    INNER JOIN users u ON p.user_id = u.id
+    INNER JOIN jurusan j ON p.jurusan_id = j.id'
 );
 $rows = $stmt->fetchAll();
 

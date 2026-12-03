@@ -16,10 +16,11 @@ if ($role === 'admin' && isset($_GET['id'])) {
 } else {
     require_role('siswa');
     $stmt = $pdo->prepare(
-        'SELECT u.nama_lengkap, u.email, p.*
-         FROM pendaftaran p
-         INNER JOIN users u ON p.user_id = u.id
-         WHERE p.user_id = ? LIMIT 1'
+        'SELECT u.nama_lengkap, u.email, p.*, j.nama_jurusan, j.kode_jurusan
+        FROM pendaftaran p
+        INNER JOIN users u ON p.user_id = u.id
+        INNER JOIN jurusan j ON p.jurusan_id = j.id
+        WHERE ...'
     );
     $stmt->execute([$_SESSION['user_id']]);
     $data = $stmt->fetch();
@@ -105,16 +106,24 @@ require_once __DIR__ . '/../partials/navbar.php';
           <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['asal_sekolah']) ?></td>
         </tr>
         <tr class="border-b border-gray-200">
-          <td class="py-2.5 text-gray-500">Jurusan Pilihan</td>
-          <td class="py-2.5 font-semibold text-emerald-800">: <?= e($data['jurusan_pilihan']) ?></td>
-        </tr>
-        <tr class="border-b border-gray-200">
           <td class="py-2.5 text-gray-500">Nomor HP / WhatsApp</td>
           <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['no_hp']) ?></td>
         </tr>
         <tr class="border-b border-gray-200">
           <td class="py-2.5 text-gray-500">Alamat</td>
           <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['alamat']) ?></td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="py-2.5 text-gray-500">Jurusan Pilihan</td>
+          <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['nama_jurusan']) ?></td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="py-2.5 text-gray-500">Nilai Rata-rata</td>
+          <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['nilai_rata_rata']) ?></td>
+        </tr>
+        <tr class="border-b border-gray-200">
+          <td class="py-2.5 text-gray-500">Nama Orang Tua</td>
+          <td class="py-2.5 font-semibold text-gray-900">: <?= e($data['nama_orang_tua']) ?></td>
         </tr>
         <tr>
           <td class="py-2.5 text-gray-500">Waktu Pendaftaran</td>

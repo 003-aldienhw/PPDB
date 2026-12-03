@@ -8,6 +8,9 @@ $stmt = $pdo->prepare('SELECT * FROM pendaftaran WHERE user_id = ? LIMIT 1');
 $stmt->execute([$user_id]);
 $existing = $stmt->fetch();
 
+$jurusanStmt = $pdo->query('SELECT * FROM jurusan ORDER BY nama_jurusan ASC');
+$jurusanList = $jurusanStmt->fetchAll();
+
 $is_locked = $existing && in_array($existing['status_pendaftaran'], ['Diterima', 'Ditolak'], true);
 
 $errors = [];
@@ -19,8 +22,10 @@ $form = [
     'jenis_kelamin'   => $existing['jenis_kelamin'] ?? 'Laki-laki',
     'alamat'          => $existing['alamat'] ?? '',
     'asal_sekolah'    => $existing['asal_sekolah'] ?? '',
-    'jurusan_pilihan' => $existing['jurusan_pilihan'] ?? 'Rekayasa Perangkat Lunak (RPL)',
+    'jurusan_id'      => $existing['jurusan_id'] ?? '',
     'no_hp'           => $existing['no_hp'] ?? '',
+    'nilai_rata_rata' => $existing['nilai_rata_rata'] ?? '',
+    'nama_orang_tua'  => $existing['nama_orang_tua'] ?? '',
 ];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
@@ -31,8 +36,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
     $form['jenis_kelamin']   = $_POST['jenis_kelamin'] ?? '';
     $form['alamat']          = trim($_POST['alamat'] ?? '');
     $form['asal_sekolah']    = trim($_POST['asal_sekolah'] ?? '');
-    $form['jurusan_pilihan'] = trim($_POST['jurusan_pilihan'] ?? '');
+    $form['jurusan_id']      = (int) ($_POST['jurusan_id'] ?? 0);
     $form['no_hp']           = trim($_POST['no_hp'] ?? '');
+    $form['nilai_rata_rata'] = trim($_POST['nilai_rata_rata'] ?? '');
+    $form['nama_orang_tua']  = trim($_POST['nama_orang_tua'] ?? '');
 
     if ($form['nama_lengkap'] === '') $errors[] = 'Nama lengkap wajib diisi.';
     if ($form['nisn'] === '' || !ctype_digit($form['nisn'])) $errors[] = 'NISN wajib diisi berupa angka.';
@@ -41,7 +48,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
     if (!in_array($form['jenis_kelamin'], ['Laki-laki', 'Perempuan'], true)) $errors[] = 'Pilih jenis kelamin yang valid.';
     if ($form['alamat'] === '') $errors[] = 'Alamat lengkap wajib diisi.';
     if ($form['asal_sekolah'] === '') $errors[] = 'Asal sekolah wajib diisi.';
+    if ($form['jurusan_id'] <= 0) $errors[] = 'Pilih kompetensi keahlian/jurusan yang valid.';
     if ($form['no_hp'] === '') $errors[] = 'Nomor HP wajib diisi.';
+    if ($form['nilai_rata_rata'] === '' || !is_numeric($form['nilai_rata_rata'])) $errors[] = 'Nilai rata-rata rapor wajib diisi angka.';
+    if ($form['nama_orang_tua'] === '') $errors[] = 'Nama orang tua/wali wajib diisi.';
 
     if (empty($errors)) {
         $cekNisn = $pdo->prepare('SELECT id FROM pendaftaran WHERE nisn = ? AND user_id != ? LIMIT 1');
@@ -64,7 +74,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
             $upd = $pdo->prepare(
                 'UPDATE pendaftaran
                  SET nisn = ?, tempat_lahir = ?, tanggal_lahir = ?, jenis_kelamin = ?,
-                     alamat = ?, asal_sekolah = ?, jurusan_pilihan = ?, no_hp = ?, status_pendaftaran = ?
+                     alamat = ?, asal_sekolah = ?, jurusan_id = ?, no_hp = ?, 
+                     nilai_rata_rata = ?, nama_orang_tua = ?, status_pendaftaran = ?
                  WHERE user_id = ?'
             );
             $upd->execute([
@@ -74,8 +85,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
                 $form['jenis_kelamin'],
                 $form['alamat'],
                 $form['asal_sekolah'],
-                $form['jurusan_pilihan'],
+                $form['jurusan_id'],
                 $form['no_hp'],
+                $form['nilai_rata_rata'],
+                $form['nama_orang_tua'],
                 $newStatus,
                 $user_id,
             ]);
@@ -88,11 +101,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
 
             $ins = $pdo->prepare(
                 'INSERT INTO pendaftaran
-                 (user_id, no_pendaftaran, nisn, tempat_lahir, tanggal_lahir, jenis_kelamin, alamat, asal_sekolah, jurusan_pilihan, no_hp)
-                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+                 (user_id, jurusan_id, no_pendaftaran, nisn, tempat_lahir, tanggal_lahir, jenis_kelamin, alamat, asal_sekolah, no_hp, nilai_rata_rata, nama_orang_tua)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
             );
             $ins->execute([
                 $user_id,
+                $form['jurusan_id'],
                 $no_pendaftaran,
                 $form['nisn'],
                 $form['tempat_lahir'],
@@ -100,8 +114,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
                 $form['jenis_kelamin'],
                 $form['alamat'],
                 $form['asal_sekolah'],
-                $form['jurusan_pilihan'],
                 $form['no_hp'],
+                $form['nilai_rata_rata'],
+                $form['nama_orang_tua'],
             ]);
 
             set_flash('success', 'Pendaftaran berhasil! Nomor Pendaftaran Anda: ' . $no_pendaftaran);
@@ -199,23 +214,30 @@ require_once __DIR__ . '/../partials/navbar.php';
         </div>
 
         <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">Jurusan / Konsentrasi Pilihan *</label>
-          <select name="jurusan_pilihan" <?= $is_locked ? 'disabled' : 'required' ?>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Jurusan / Kompetensi Pilihan *</label>
+          <select name="jurusan_id" <?= $is_locked ? 'disabled' : 'required' ?>
                   class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 disabled:bg-gray-100">
-            <?php
-              $jurusanList = [
-                  'Rekayasa Perangkat Lunak (RPL)',
-                  'Teknik Komputer dan Jaringan (TKJ)',
-                  'Desain Komunikasi Visual (DKV)',
-                  'Akuntansi dan Keuangan Lembaga (AKL)',
-              ];
-              foreach ($jurusanList as $jur):
-            ?>
-              <option value="<?= e($jur) ?>" <?= $form['jurusan_pilihan'] === $jur ? 'selected' : '' ?>>
-                <?= e($jur) ?>
+            <option value="">-- Pilih Jurusan --</option>
+            <?php foreach ($jurusanList as $jur): ?>
+              <option value="<?= (int) $jur['id'] ?>" <?= (int) $form['jurusan_id'] === (int) $jur['id'] ? 'selected' : '' ?>>
+                <?= e($jur['nama_jurusan']) ?> (<?= e($jur['kode_jurusan']) ?>)
               </option>
             <?php endforeach; ?>
           </select>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nilai Rata-rata Rapor *</label>
+          <input type="number" step="0.01" min="0" max="100" name="nilai_rata_rata" value="<?= e($form['nilai_rata_rata']) ?>" <?= $is_locked ? 'disabled' : 'required' ?>
+                 placeholder="Contoh: 85.50"
+                 class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 disabled:bg-gray-100">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-700 mb-1">Nama Orang Tua / Wali *</label>
+          <input type="text" name="nama_orang_tua" value="<?= e($form['nama_orang_tua']) ?>" <?= $is_locked ? 'disabled' : 'required' ?>
+                 placeholder="Contoh: Budi Santoso"
+                 class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-emerald-600 focus:border-emerald-600 disabled:bg-gray-100">
         </div>
 
         <div class="sm:col-span-2">
