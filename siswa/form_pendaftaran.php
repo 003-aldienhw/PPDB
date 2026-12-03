@@ -4,12 +4,10 @@ require_role('siswa');
 
 $user_id = $_SESSION['user_id'];
 
-// Cek apakah siswa sudah pernah mengisi form pendaftaran
 $stmt = $pdo->prepare('SELECT * FROM pendaftaran WHERE user_id = ? LIMIT 1');
 $stmt->execute([$user_id]);
 $existing = $stmt->fetch();
 
-// Logika penguncian edit jika status sudah Diterima/Ditolak
 $is_locked = $existing && in_array($existing['status_pendaftaran'], ['Diterima', 'Ditolak'], true);
 
 $errors = [];
@@ -45,7 +43,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
     if ($form['asal_sekolah'] === '') $errors[] = 'Asal sekolah wajib diisi.';
     if ($form['no_hp'] === '') $errors[] = 'Nomor HP wajib diisi.';
 
-    // Cek duplikasi NISN (kecuali milik user ini sendiri)
     if (empty($errors)) {
         $cekNisn = $pdo->prepare('SELECT id FROM pendaftaran WHERE nisn = ? AND user_id != ? LIMIT 1');
         $cekNisn->execute([$form['nisn'], $user_id]);
@@ -55,13 +52,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
     }
 
     if (empty($errors)) {
-        // Sinkronkan nama lengkap ke tabel users
         $updUser = $pdo->prepare('UPDATE users SET nama_lengkap = ? WHERE id = ?');
         $updUser->execute([$form['nama_lengkap'], $user_id]);
         $_SESSION['nama_lengkap'] = $form['nama_lengkap'];
 
         if ($existing) {
-            // UPDATE data formulir yang sudah ada
             $newStatus = ($existing['status_pendaftaran'] === 'Perlu Perbaikan')
                 ? 'Menunggu Verifikasi'
                 : $existing['status_pendaftaran'];
@@ -87,7 +82,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$is_locked) {
 
             set_flash('success', 'Perubahan formulir pendaftaran berhasil disimpan!');
         } else {
-            // CREATE data pendaftaran baru + Nomor Pendaftaran Otomatis
             $maxIdStmt = $pdo->query('SELECT COALESCE(MAX(id), 0) + 1 AS next_id FROM pendaftaran');
             $nextNum   = (int) $maxIdStmt->fetch()['next_id'];
             $no_pendaftaran = sprintf('PPDB-%s-%04d', date('Y'), $nextNum);

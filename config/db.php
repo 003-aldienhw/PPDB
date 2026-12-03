@@ -1,11 +1,9 @@
 <?php
-// Konfigurasi Koneksi Database MySQL/MariaDB menggunakan PDO
 $db_host = 'localhost';
-$db_name = 'ppdb_db';
+$db_name = 'db_ppdb_aldien';
 $db_user = 'root';
 $db_pass = '';
 
-// Base URL disesuaikan dengan nama folder di htdocs
 define('BASE_URL', '/PPDB');
 
 try {

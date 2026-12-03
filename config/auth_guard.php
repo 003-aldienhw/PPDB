@@ -5,21 +5,15 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/db.php';
 
-/**
- * Helper escape output HTML untuk mencegah XSS
- */
 function e(?string $str): string
 {
     return htmlspecialchars($str ?? '', ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * Set flash message satu kali tampil
- */
 function set_flash(string $type, string $message): void
 {
     $_SESSION['flash'] = [
-        'type' => $type, // 'success' | 'error' | 'warning'
+        'type' => $type,
         'message' => $message,
     ];
 }
@@ -34,9 +28,6 @@ function get_flash(): ?array
     return $flash;
 }
 
-/**
- * Proteksi halaman wajib login
- */
 function require_login(): void
 {
     if (!isset($_SESSION['user_id'], $_SESSION['role'])) {
@@ -46,9 +37,6 @@ function require_login(): void
     }
 }
 
-/**
- * Proteksi halaman khusus role tertentu ('siswa' atau 'admin')
- */
 function require_role(string $allowed_role): void
 {
     require_login();
@@ -63,9 +51,6 @@ function require_role(string $allowed_role): void
     }
 }
 
-/**
- * Redirect jika user sudah login (untuk halaman login/register)
- */
 function redirect_if_authenticated(): void
 {
     if (isset($_SESSION['user_id'], $_SESSION['role'])) {

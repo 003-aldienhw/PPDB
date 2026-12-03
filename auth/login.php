@@ -92,9 +92,6 @@ require_once __DIR__ . '/../partials/header.php';
             Registrasi Sekarang
           </a>
         </p>
-        <p class="text-[11px] text-gray-400">
-          Demo Admin: admin@ppdb.sch.id / password123
-        </p>
       </div>
     </div>
   </div>

@@ -14,7 +14,6 @@ if ($role === 'admin' && isset($_GET['id'])) {
     $stmt->execute([(int) $_GET['id']]);
     $data = $stmt->fetch();
 } else {
-    // Jika siswa, wajib hanya mengambil data berdasarkan session user_id miliknya sendiri
     require_role('siswa');
     $stmt = $pdo->prepare(
         'SELECT u.nama_lengkap, u.email, p.*
@@ -38,7 +37,6 @@ require_once __DIR__ . '/../partials/navbar.php';
 ?>
 
 <main class="flex-1 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-  <!-- Tombol Aksi (Tersembunyi saat print) -->
   <div class="no-print flex justify-between items-center mb-5">
     <a href="<?= BASE_URL . ($role === 'admin' ? '/admin/dashboard.php' : '/siswa/dashboard.php') ?>"
        class="px-4 py-2 rounded-lg bg-white border border-gray-300 text-gray-700 text-xs font-semibold hover:bg-gray-50">
@@ -50,12 +48,9 @@ require_once __DIR__ . '/../partials/navbar.php';
     </button>
   </div>
 
-  <!-- Area Kartu Bukti Pendaftaran -->
   <div class="print-area bg-white rounded-2xl shadow-md border border-emerald-200 p-6 sm:p-10">
-    <!-- Kop Surat -->
     <div class="flex items-center gap-4 pb-5 border-b-2 border-emerald-700">
-      <img src="<?= BASE_URL ?>/assets/img/logo-sekolah.png"
-           onerror="this.style.display='none'"
+      <img src="<?= BASE_URL ?>/assets/img/logo-sekolah.png"  
            alt="Logo Sekolah"
            class="w-16 h-16 object-contain">
       <div class="flex-1">
@@ -70,7 +65,6 @@ require_once __DIR__ . '/../partials/navbar.php';
       </div>
     </div>
 
-    <!-- Sorotan Nomor Pendaftaran & Status -->
     <div class="my-6 p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
       <div>
         <span class="text-xs text-gray-500 block">Nomor Pendaftaran Resmi</span>
@@ -84,7 +78,6 @@ require_once __DIR__ . '/../partials/navbar.php';
       </div>
     </div>
 
-    <!-- Tabel Biodata Pendaftar -->
     <table class="w-full text-sm border-collapse">
       <tbody>
         <tr class="border-b border-gray-200">
@@ -130,7 +123,6 @@ require_once __DIR__ . '/../partials/navbar.php';
       </tbody>
     </table>
 
-    <!-- Tanda Tangan & Catatan -->
     <div class="mt-8 pt-6 border-t border-gray-200 grid grid-cols-2 gap-6 text-xs text-gray-600">
       <div>
         <p class="font-semibold text-gray-800 mb-1">Catatan Penting:</p>

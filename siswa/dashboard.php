@@ -4,7 +4,6 @@ require_role('siswa');
 
 $user_id = $_SESSION['user_id'];
 
-// Query JOIN antara users dan pendaftaran
 $stmt = $pdo->prepare(
     'SELECT u.nama_lengkap, u.email, p.*
      FROM users u
@@ -22,7 +21,6 @@ require_once __DIR__ . '/../partials/navbar.php';
 ?>
 
 <main class="flex-1 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-  <!-- Header Sambutan -->
   <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
     <div>
       <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 mb-2">
@@ -48,7 +46,6 @@ require_once __DIR__ . '/../partials/navbar.php';
     </div>
   </div>
 
-  <!-- Kartu Ringkasan Status -->
   <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
     <div class="bg-white rounded-xl p-5 border border-emerald-100 shadow-sm">
       <p class="text-xs font-medium text-gray-500 uppercase">Nomor Pendaftaran</p>
@@ -88,7 +85,6 @@ require_once __DIR__ . '/../partials/navbar.php';
     </div>
   </div>
 
-  <!-- Detail Data Tersimpan -->
   <?php if ($sudah_daftar): ?>
     <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
       <div class="bg-emerald-700 px-6 py-4 text-white flex justify-between items-center">

@@ -6,7 +6,6 @@ $current_script = basename($_SERVER['PHP_SELF']);
 <nav class="no-print bg-emerald-700 text-white shadow-md border-b border-emerald-800">
   <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="flex justify-between items-center h-16">
-      <!-- Brand / Logo -->
       <a href="<?= BASE_URL ?>/index.php" class="flex items-center gap-3">
         <div class="w-9 h-9 rounded-lg bg-white text-emerald-700 font-bold flex items-center justify-center shadow-sm">
           PP
@@ -17,7 +16,6 @@ $current_script = basename($_SERVER['PHP_SELF']);
         </div>
       </a>
 
-      <!-- Menu Navigasi Berdasarkan Role -->
       <?php if ($role === 'siswa'): ?>
         <div class="hidden md:flex items-center gap-2">
           <a href="<?= BASE_URL ?>/siswa/dashboard.php"
@@ -46,12 +44,10 @@ $current_script = basename($_SERVER['PHP_SELF']);
         </div>
       <?php endif; ?>
 
-      <!-- Info User & Logout -->
       <?php if ($role): ?>
         <div class="flex items-center gap-3">
           <div class="hidden sm:flex items-center gap-2 bg-emerald-800/70 px-3 py-1.5 rounded-full border border-emerald-600">
             <img src="<?= BASE_URL ?>/assets/img/default-avatar.png"
-                 onerror="this.style.display='none'"
                  alt="Profil"
                  class="w-6 h-6 rounded-full object-cover bg-white">
             <span class="text-xs font-medium text-emerald-50"><?= e($nama) ?></span>

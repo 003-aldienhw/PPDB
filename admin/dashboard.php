@@ -30,7 +30,6 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute($params);
 $pendaftar_list = $stmt->fetchAll();
 
-// Ringkasan statistik
 $total_pendaftar = (int) $pdo->query('SELECT COUNT(*) FROM pendaftaran')->fetchColumn();
 $total_menunggu  = (int) $pdo->query("SELECT COUNT(*) FROM pendaftaran WHERE status_pendaftaran = 'Menunggu Verifikasi'")->fetchColumn();
 $total_diterima  = (int) $pdo->query("SELECT COUNT(*) FROM pendaftaran WHERE status_pendaftaran IN ('Terverifikasi', 'Diterima')")->fetchColumn();
@@ -41,7 +40,6 @@ require_once __DIR__ . '/../partials/navbar.php';
 ?>
 
 <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
-  <!-- Header -->
   <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
     <div>
       <h1 class="text-2xl font-bold text-gray-900">Manajemen Data Pendaftar PPDB</h1>
@@ -53,7 +51,6 @@ require_once __DIR__ . '/../partials/navbar.php';
     </a>
   </div>
 
-  <!-- Kartu Statistik -->
   <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
     <div class="bg-white p-5 rounded-xl border border-emerald-100 shadow-sm">
       <p class="text-xs font-medium text-gray-500 uppercase">Total Pendaftar</p>
@@ -69,7 +66,6 @@ require_once __DIR__ . '/../partials/navbar.php';
     </div>
   </div>
 
-  <!-- Filter & Pencarian -->
   <form method="GET" action="" class="bg-white p-4 rounded-xl border border-emerald-100 shadow-sm mb-6 flex flex-col sm:flex-row gap-3">
     <input type="text" name="q" value="<?= e($keyword) ?>"
            placeholder="Cari nama, no. pendaftaran, NISN, atau asal sekolah..."
@@ -96,7 +92,6 @@ require_once __DIR__ . '/../partials/navbar.php';
     <?php endif; ?>
   </form>
 
-  <!-- Tabel Data Pendaftar -->
   <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 overflow-hidden">
     <div class="overflow-x-auto">
       <table class="w-full text-left border-collapse text-sm">

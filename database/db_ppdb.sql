@@ -1,17 +1,9 @@
--- ============================================================
--- DATABASE: ppdb_db
--- Studi Kasus: Sistem Informasi PPDB Berbasis Web (SMK Letris Pamulang)
--- ============================================================
-
-CREATE DATABASE IF NOT EXISTS `ppdb_db`
+CREATE DATABASE IF NOT EXISTS `db_ppdb_aldien`
   DEFAULT CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
-USE `ppdb_db`;
+USE `db_ppdb_aldien`;
 
--- ------------------------------------------------------------
--- 1. Tabel users (Menyimpan akun Calon Siswa dan Admin)
--- ------------------------------------------------------------
 DROP TABLE IF EXISTS `pendaftaran`;
 DROP TABLE IF EXISTS `users`;
 
@@ -26,9 +18,6 @@ CREATE TABLE `users` (
   UNIQUE KEY `uq_users_email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
--- 2. Tabel pendaftaran (Menyimpan biodata & status PPDB calon siswa)
--- ------------------------------------------------------------
 CREATE TABLE `pendaftaran` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `user_id` INT UNSIGNED NOT NULL,
@@ -55,10 +44,6 @@ CREATE TABLE `pendaftaran` (
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- ------------------------------------------------------------
--- 3. Data Awal (Seed Akun Admin & Contoh Akun Siswa)
--- Password default untuk kedua akun uji coba: password123
--- ------------------------------------------------------------
 INSERT INTO `users` (`nama_lengkap`, `email`, `password_hash`, `role`) VALUES
 ('Panitia PPDB SMK Letris', 'admin@ppdb.sch.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
 ('Aldien Hidayat', 'siswa@ppdb.sch.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'siswa');

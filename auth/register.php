@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $old['nama_lengkap'] = $nama_lengkap;
     $old['email']        = $email;
 
-    // 1. Validasi input wajib & format
     if ($nama_lengkap === '') {
         $errors[] = 'Nama lengkap wajib diisi.';
     }
@@ -31,7 +30,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $errors[] = 'Konfirmasi password tidak cocok.';
     }
 
-    // 2. Cek duplikasi email di database
     if (empty($errors)) {
         $stmt = $pdo->prepare('SELECT id FROM users WHERE email = ? LIMIT 1');
         $stmt->execute([$email]);
@@ -40,7 +38,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    // 3. Enkripsi password & simpan sebagai role 'siswa'
     if (empty($errors)) {
         $hash = password_hash($password, PASSWORD_DEFAULT);
         $insert = $pdo->prepare(
