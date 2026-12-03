@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="s84C5Fxoa6IIG28ITpNz">
+    <mxGraphModel dx="1170" dy="599" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="WzbQa_yA1QPi6DvvN1fR-7" edge="1" parent="1" source="WzbQa_yA1QPi6DvvN1fR-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="425.0000000000002" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WzbQa_yA1QPi6DvvN1fR-5" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Mulai" vertex="1">
+          <mxGeometry height="60" width="100" x="375" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="WzbQa_yA1QPi6DvvN1fR-10" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Ambil data pendaftaran user" vertex="1">
+          <mxGeometry height="100" width="100" x="375" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-2" edge="1" parent="1" source="WzbQa_yA1QPi6DvvN1fR-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Kr7jmY0NA44AMxeOSCS2-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-3" connectable="0" parent="Kr7jmY0NA44AMxeOSCS2-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="False" vertex="1">
+          <mxGeometry relative="1" x="0.6308" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-2" edge="1" parent="1" source="WzbQa_yA1QPi6DvvN1fR-12" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="O91QmLz3t46Uix9Dt0YU-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-3" connectable="0" parent="O91QmLz3t46Uix9Dt0YU-2" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="True" vertex="1">
+          <mxGeometry relative="1" x="-0.1908" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="WzbQa_yA1QPi6DvvN1fR-12" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Ada data?" vertex="1">
+          <mxGeometry height="100" width="100" x="375" y="510" as="geometry" />
+        </mxCell>
+        <mxCell id="WzbQa_yA1QPi6DvvN1fR-13" edge="1" parent="1" source="WzbQa_yA1QPi6DvvN1fR-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="WzbQa_yA1QPi6DvvN1fR-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vR4_TgJTrjDhzymJoAH_-7" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.terminator;whiteSpace=wrap;" value="Selesai" vertex="1">
+          <mxGeometry height="60" width="100" x="375" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Set status &quot;belum mengisi&quot; / &quot;draft&quot; (fitur cetak daftar terkunci)" vertex="1">
+          <mxGeometry height="110" width="100" x="560" y="690" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Kunci form (blokir tombol edit) tapi izinkan pencetakan bukti pendaftaran" vertex="1">
+          <mxGeometry height="110" width="100" x="375" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-6" edge="1" parent="1" source="Kr7jmY0NA44AMxeOSCS2-4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="vR4_TgJTrjDhzymJoAH_-7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="Kr7jmY0NA44AMxeOSCS2-7" edge="1" parent="1" source="Kr7jmY0NA44AMxeOSCS2-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="vR4_TgJTrjDhzymJoAH_-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="610" y="1040" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-4" edge="1" parent="1" source="O91QmLz3t46Uix9Dt0YU-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="Kr7jmY0NA44AMxeOSCS2-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-5" connectable="0" parent="O91QmLz3t46Uix9Dt0YU-4" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Terverifikasi / diterima / ditolak" vertex="1">
+          <mxGeometry relative="1" x="-0.2" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-7" edge="1" parent="1" source="O91QmLz3t46Uix9Dt0YU-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="O91QmLz3t46Uix9Dt0YU-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-8" connectable="0" parent="O91QmLz3t46Uix9Dt0YU-7" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Menunggu / perlu perbaikan" vertex="1">
+          <mxGeometry relative="1" x="0.6763" y="-3" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-1" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;" value="Statusnya&lt;br&gt;apa?" vertex="1">
+          <mxGeometry height="100" width="100" x="375" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;absoluteArcSize=1;arcSize=14;strokeWidth=2;roundedPerimeter=1;" value="Izinkan pengeditan form dan izinkan pencetakan bukti pendaftaran" vertex="1">
+          <mxGeometry height="110" width="100" x="160" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="O91QmLz3t46Uix9Dt0YU-9" edge="1" parent="1" source="O91QmLz3t46Uix9Dt0YU-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;defaultLabelBackgroundColor=page;labelPadding=0 4;" target="vR4_TgJTrjDhzymJoAH_-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="1040" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

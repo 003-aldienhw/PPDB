@@ -157,10 +157,6 @@ require_once __DIR__ . '/../partials/navbar.php';
                             class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold cursor-pointer">
                       Simpan
                     </button>
-                    <a href="<?= BASE_URL ?>/siswa/cetak_bukti.php?id=<?= (int) $row['id'] ?>"
-                       class="px-2.5 py-1.5 rounded-lg border border-emerald-600 text-emerald-700 hover:bg-emerald-50 text-xs font-semibold">
-                      Bukti
-                    </a>
                     <button type="submit" name="action" value="delete"
                             onclick="return confirm('Hapus data pendaftaran <?= e($row['nama_lengkap']) ?>?')"
                             class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-semibold cursor-pointer">
