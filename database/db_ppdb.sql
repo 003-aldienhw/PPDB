@@ -1,58 +1,46 @@
-CREATE DATABASE IF NOT EXISTS `db_ppdb_aldien`
-  DEFAULT CHARACTER SET utf8mb4
-  COLLATE utf8mb4_unicode_ci;
+CREATE DATABASE IF NOT EXISTS db_ppdb_aldien;
+USE db_ppdb_aldien;
 
-USE `db_ppdb_aldien`;
+CREATE TABLE IF NOT EXISTS users (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    nama_lengkap VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    role ENUM('siswa', 'admin') DEFAULT 'siswa',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-DROP TABLE IF EXISTS `pendaftaran`;
-DROP TABLE IF EXISTS `users`;
+CREATE TABLE IF NOT EXISTS jurusan (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    kode_jurusan VARCHAR(10) NOT NULL UNIQUE,
+    nama_jurusan VARCHAR(80) NOT NULL,
+    kuota INT DEFAULT 36
+);
 
-CREATE TABLE `users` (
-  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `nama_lengkap` VARCHAR(100) NOT NULL,
-  `email` VARCHAR(100) NOT NULL,
-  `password_hash` VARCHAR(255) NOT NULL,
-  `role` ENUM('siswa', 'admin') NOT NULL DEFAULT 'siswa',
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_users_email` (`email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+INSERT INTO jurusan (kode_jurusan, nama_jurusan, kuota) VALUES 
+('RPL', 'Rekayasa Perangkat Lunak', 36),
+('TKJ', 'Teknik Komputer dan Jaringan', 36),
+('DKV', 'Desain Komunikasi Visual', 36),
+('AKL', 'Akuntansi dan Keuangan Lembaga', 36);
 
-CREATE TABLE `pendaftaran` (
-  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
-  `user_id` INT UNSIGNED NOT NULL,
-  `no_pendaftaran` VARCHAR(30) NOT NULL,
-  `nisn` VARCHAR(20) NOT NULL,
-  `tempat_lahir` VARCHAR(60) NOT NULL,
-  `tanggal_lahir` DATE NOT NULL,
-  `jenis_kelamin` ENUM('Laki-laki', 'Perempuan') NOT NULL,
-  `alamat` TEXT NOT NULL,
-  `asal_sekolah` VARCHAR(100) NOT NULL,
-  `jurusan_pilihan` VARCHAR(80) NOT NULL DEFAULT 'Rekayasa Perangkat Lunak (RPL)',
-  `no_hp` VARCHAR(20) NOT NULL,
-  `status_pendaftaran` ENUM('Menunggu Verifikasi', 'Terverifikasi', 'Diterima', 'Perlu Perbaikan', 'Ditolak') NOT NULL DEFAULT 'Menunggu Verifikasi',
-  `catatan_admin` VARCHAR(255) NULL,
-  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`),
-  UNIQUE KEY `uq_pendaftaran_user` (`user_id`),
-  UNIQUE KEY `uq_pendaftaran_nomor` (`no_pendaftaran`),
-  UNIQUE KEY `uq_pendaftaran_nisn` (`nisn`),
-  CONSTRAINT `fk_pendaftaran_user`
-    FOREIGN KEY (`user_id`) REFERENCES `users` (`id`)
-    ON DELETE CASCADE
-    ON UPDATE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-INSERT INTO `users` (`nama_lengkap`, `email`, `password_hash`, `role`) VALUES
-('Panitia PPDB SMK Letris', 'admin@ppdb.sch.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
-('Aldien Hidayat', 'siswa@ppdb.sch.id', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'siswa');
-
-INSERT INTO `pendaftaran` (
-  `user_id`, `no_pendaftaran`, `nisn`, `tempat_lahir`, `tanggal_lahir`,
-  `jenis_kelamin`, `alamat`, `asal_sekolah`, `jurusan_pilihan`, `no_hp`, `status_pendaftaran`
-) VALUES (
-  2, 'PPDB-2026-0001', '0081234567', 'Tangerang Selatan', '2008-05-14',
-  'Laki-laki', 'Jl. Raya Pamulang No. 12, Tangerang Selatan', 'SMP Negeri 1 Pamulang',
-  'Rekayasa Perangkat Lunak (RPL)', '081234567890', 'Menunggu Verifikasi'
+CREATE TABLE IF NOT EXISTS pendaftaran (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    user_id INT UNSIGNED NOT NULL,
+    jurusan_id INT UNSIGNED NOT NULL,
+    no_pendaftaran VARCHAR(30) NOT NULL UNIQUE,
+    nisn VARCHAR(20) NOT NULL UNIQUE,
+    tempat_lahir VARCHAR(60) NOT NULL,
+    tanggal_lahir DATE NOT NULL,
+    jenis_kelamin ENUM('Laki-laki', 'Perempuan') NOT NULL,
+    alamat TEXT NOT NULL,
+    asal_sekolah VARCHAR(100) NOT NULL,
+    no_hp VARCHAR(20) NOT NULL,
+    status_pendaftaran ENUM('Menunggu Verifikasi', 'Terverifikasi', 'Diterima', 'Perlu Perbaikan', 'Ditolak') DEFAULT 'Menunggu Verifikasi',
+    catatan_admin VARCHAR(255) DEFAULT NULL,
+    nilai_rata_rata DECIMAL(5,2) NOT NULL,
+    nama_orang_tua VARCHAR(100) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+    FOREIGN KEY (jurusan_id) REFERENCES jurusan(id) ON DELETE RESTRICT
 );
