@@ -124,7 +124,7 @@ require_once __DIR__ . '/../partials/navbar.php';
                 </td>
                 <td class="py-3.5 px-4">
                   <p class="font-medium text-gray-800"><?= e($row['asal_sekolah']) ?></p>
-                  <p class="text-xs text-emerald-700"><?= e($row['jurusan_pilihan']) ?></p>
+                  <p class="text-xs text-emerald-700"><?= e($row['nama_jurusan']) ?></p>
                 </td>
                 <td class="py-3.5 px-4 whitespace-nowrap">
                   <?php

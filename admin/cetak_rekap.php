@@ -64,7 +64,7 @@ require_once __DIR__ . '/../partials/navbar.php';
               <td class="border border-gray-300 py-2 px-2.5 font-medium"><?= e($r['nama_lengkap']) ?></td>
               <td class="border border-gray-300 py-2 px-2.5"><?= $r['jenis_kelamin'] === 'Laki-laki' ? 'L' : 'P' ?></td>
               <td class="border border-gray-300 py-2 px-2.5"><?= e($r['asal_sekolah']) ?></td>
-              <td class="border border-gray-300 py-2 px-2.5"><?= e($r['jurusan_pilihan']) ?></td>
+              <td class="border border-gray-300 py-2 px-2.5"><?= e($r['nama_jurusan']) ?></td>
               <td class="border border-gray-300 py-2 px-2.5 font-semibold"><?= e($r['status_pendaftaran']) ?></td>
             </tr>
           <?php endforeach; ?>
