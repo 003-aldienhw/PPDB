@@ -20,7 +20,7 @@ if ($role === 'admin' && isset($_GET['id'])) {
         FROM pendaftaran p
         INNER JOIN users u ON p.user_id = u.id
         INNER JOIN jurusan j ON p.jurusan_id = j.id
-        WHERE ...'
+        WHERE p.user_id = ? LIMIT 1'
     );
     $stmt->execute([$_SESSION['user_id']]);
     $data = $stmt->fetch();

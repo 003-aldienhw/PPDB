@@ -9,7 +9,7 @@ $stmt = $pdo->prepare(
     FROM pendaftaran p
     INNER JOIN users u ON p.user_id = u.id
     INNER JOIN jurusan j ON p.jurusan_id = j.id
-    WHERE ...'
+    WHERE p.user_id = ? LIMIT 1'
 );
 $stmt->execute([$user_id]);
 $data = $stmt->fetch();
@@ -80,7 +80,7 @@ require_once __DIR__ . '/../partials/navbar.php';
     <div class="bg-white rounded-xl p-5 border border-emerald-100 shadow-sm">
       <p class="text-xs font-medium text-gray-500 uppercase">Kompetensi Keahlian Pilihan</p>
       <p class="text-base font-bold text-gray-800 mt-1">
-        <?= $sudah_daftar ? e($data['jurusan_pilihan']) : '-' ?>
+        <?= $sudah_daftar ? e($data['nama_jurusan']) : '-' ?>
       </p>
       <p class="text-xs text-gray-400 mt-1">Asal Sekolah: <?= $sudah_daftar ? e($data['asal_sekolah']) : '-' ?></p>
     </div>
